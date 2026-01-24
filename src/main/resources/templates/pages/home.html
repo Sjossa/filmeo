@@ -1,0 +1,64 @@
+<main th:fragment="content">
+    <h2>Films en vedette</h2>
+
+    <div class="carousel">
+        <button class="prev">&#10094;</button>
+        <div class="carousel-inner" id="carousel-inner">
+            <div th:each="film : ${films}" class="carousel-item">
+                <h3 th:text="${film.title}">Titre du film</h3>
+                <p th:text="'Durée : ' + ${film.durationMinutes} + ' min'"></p>
+                <p th:text="'Année : ' + ${film.releaseYear}"></p>
+                <a th:href="@{/films/{id}(id=${film.id})}">Voir plus</a>
+            </div>
+        </div>
+        <button class="next">&#10095;</button>
+    </div>
+
+    <h2>Les dernières sorties</h2>
+<div class="latest-releases">
+    <ul class="filmRecent">
+        <li th:each="film : ${films2}" class="latest-film">
+            <img th:src="@{/${film.cover}}" alt="Cover de [[${film.title}]]">
+            <h3 th:text="${film.title}">Titre du film</h3>
+            <p th:text="'Durée : ' + ${film.durationMinutes} + ' min'"></p>
+            <p th:text="'Année : ' + ${film.releaseYear}"></p>
+        </li>
+    </ul>
+</div>
+
+
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const carousel = document.getElementById('carousel-inner');
+    const slides = carousel.children;
+    let index = 0;
+
+    function showSlide(i) {
+        carousel.style.transform = `translateX(-${i * 100}%)`;
+    }
+
+    document.querySelector('.next').addEventListener('click', () => {
+        index = (index + 1) % slides.length;
+        showSlide(index);
+    });
+
+    document.querySelector('.prev').addEventListener('click', () => {
+        index = (index - 1 + slides.length) % slides.length;
+        showSlide(index);
+    });
+
+    setInterval(() => {
+        index = (index + 1) % slides.length;
+        showSlide(index);
+    }, 3000);
+});
+</script>
+</main>
+
+
+
+
+
+
+
+
